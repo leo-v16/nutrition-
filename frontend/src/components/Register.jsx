@@ -221,18 +221,18 @@ const Register = () => {
                 <RadioGroup 
                   value={formData.role} 
                   onValueChange={(value) => setFormData({...formData, role: value})}
-                  className="flex flex-col space-y-2"
+                  className="flex flex-col space-y-3"
                   data-testid="register-role-group"
                 >
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="user" id="user" />
-                    <Label htmlFor="user" className="text-sm cursor-pointer">
+                  <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/50 transition-colors">
+                    <RadioGroupItem value="user" id="user" className="z-10" />
+                    <Label htmlFor="user" className="text-sm cursor-pointer flex-1 select-none">
                       User - I want to ask nutrition questions
                     </Label>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="doctor" id="doctor" />
-                    <Label htmlFor="doctor" className="text-sm cursor-pointer">
+                  <div className="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/50 transition-colors">
+                    <RadioGroupItem value="doctor" id="doctor" className="z-10" />
+                    <Label htmlFor="doctor" className="text-sm cursor-pointer flex-1 select-none">
                       Doctor/Nutritionist - I want to provide expert advice
                     </Label>
                   </div>
