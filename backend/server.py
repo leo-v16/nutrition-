@@ -107,9 +107,7 @@ def verify_password(plain_password, hashed_password):
     return pwd_context.verify(password_bytes.decode('utf-8'), hashed_password)
 
 def get_password_hash(password):
-    # Truncate password to 72 bytes to avoid bcrypt limitation
-    password_bytes = password.encode('utf-8')[:72]
-    return pwd_context.hash(password_bytes.decode('utf-8'))
+    return pwd_context.hash(password)
 
 def create_access_token(data: dict):
     to_encode = data.copy()
