@@ -161,10 +161,10 @@ async def register(user_data: UserCreate):
     hashed_password = get_password_hash(user_data.password)
     user_dict = user_data.dict()
     user_dict.pop("password")
-    user_dict["password_hash"] = hashed_password
     
     user = User(**user_dict)
     user_mongo = prepare_for_mongo(user.dict())
+    user_mongo["password_hash"] = hashed_password  # Add password_hash after User model conversion
     
     await db.users.insert_one(user_mongo)
     
