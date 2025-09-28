@@ -184,7 +184,13 @@ async def login(login_data: UserLogin):
     if not user_doc:
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
-    # Verify password
+    # Debug: Check what fields exist in user_doc
+    print(f"User doc fields: {list(user_doc.keys())}")
+    
+    # Verify password - check if password_hash field exists
+    if "password_hash" not in user_doc:
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+    
     if not verify_password(login_data.password, user_doc["password_hash"]):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
